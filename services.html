@@ -37,12 +37,13 @@
         <a href="index.html">Главная</a>
         <a href="services.html" class="active">Услуги</a>
         <a href="fleet.html">Автопарк</a>
-        <a href="index.html#contacts">Контакты</a>
+        <a href="#contacts">Контакты</a>
       </nav>
       <div class="header-phones">
         <a href="tel:+79039086061">+7 903 908-60-61</a>
         <a href="tel:+79045714009">+7 904 571-40-09</a>
       </div>
+      <a href="#request" class="header-request btn">Оставить заявку</a>
       <button type="button" class="burger" id="burger" aria-label="Меню">☰</button>
     </div>
   </header>
@@ -92,6 +93,73 @@
         </div>
       </article>
 
+    </div>
+  </section>
+
+  <!-- Форма заявки -->
+  <section class="section request-section" id="request">
+    <div class="section-inner">
+      <h2 class="section-title">Оставить заявку</h2>
+      <p class="section-subtitle">
+        Заполните форму, и мы свяжемся с вами для уточнения деталей перевозки.
+      </p>
+
+      <form
+        id="requestForm"
+        class="request-form"
+        action="https://formsubmit.co/baza.voronin@mail.ru"
+        method="POST">
+
+        <input type="hidden" name="_subject" value="Новая заявка с сайта ИП Воронин (Услуги)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://mralexcasa.github.io/voronin/thanks.html">
+        <input type="hidden" name="_captcha" value="false">
+
+        <input
+          type="text"
+          name="_honey"
+          style="display:none"
+          tabindex="-1"
+          autocomplete="off">
+
+        <div class="request-form-grid">
+          <div class="request-field">
+            <label for="requestName">Ваше имя *</label>
+            <input type="text" id="requestName" name="name" placeholder="Введите ваше имя" autocomplete="name" required>
+          </div>
+          <div class="request-field">
+            <label for="requestPhone">Телефон *</label>
+            <input type="tel" id="requestPhone" name="phone" value="+7" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+          </div>
+          <div class="request-field">
+            <label for="requestFrom">Откуда забрать груз *</label>
+            <input type="text" id="requestFrom" name="from" placeholder="Город или адрес отправления" required>
+          </div>
+          <div class="request-field">
+            <label for="requestTo">Куда доставить груз *</label>
+            <input type="text" id="requestTo" name="to" placeholder="Город или адрес доставки" required>
+          </div>
+          <div class="request-field request-field-full">
+            <label for="requestComment">Комментарий</label>
+            <textarea id="requestComment" name="comment" rows="4" placeholder="Дополнительная информация о грузе"></textarea>
+          </div>
+        </div>
+
+        <div style="margin: 1.5rem 0; font-size: 0.9rem; line-height: 1.5;">
+          <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+            <input type="checkbox" name="personal_data_consent" value="Согласен на обработку персональных данных" required style="margin-top: 4px; flex-shrink: 0;">
+            <span>
+              Я даю согласие ИП Воронину Виктору Юрьевичу на обработку моих персональных данных
+              в соответствии с
+              <a href="consent.html" target="_blank" rel="noopener noreferrer">Согласием на обработку персональных данных</a>.
+              Ознакомился с
+              <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политикой конфиденциальности</a>.
+            </span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn request-submit">Заказать обратный звонок</button>
+      </form>
     </div>
   </section>
 
@@ -148,6 +216,62 @@
         nav.classList.remove('open');
       });
     });
+
+    const requestPhone = document.getElementById('requestPhone');
+
+    function getPhoneDigits(value) {
+      let digits = value.replace(/\D/g, '');
+      if (digits.startsWith('8')) {
+        digits = '7' + digits.slice(1);
+      } else if (!digits.startsWith('7')) {
+        digits = '7' + digits;
+      }
+      return digits.slice(0, 11);
+    }
+
+    function formatPhone(digits) {
+      let result = '+7';
+      if (digits.length > 1) result += ' (' + digits.slice(1, 4);
+      if (digits.length >= 4) result += ') ' + digits.slice(4, 7);
+      if (digits.length >= 7) result += '-' + digits.slice(7, 9);
+      if (digits.length >= 9) result += '-' + digits.slice(9, 11);
+      return result;
+    }
+
+    if (requestPhone) {
+      requestPhone.addEventListener('input', function () {
+        const oldValue = this.value;
+        const oldCursor = this.selectionStart;
+        const digitsBeforeCursor = oldValue.slice(0, oldCursor).replace(/\D/g, '').length;
+        const digits = getPhoneDigits(oldValue);
+        const formatted = formatPhone(digits);
+        this.value = formatted;
+        let newCursor = formatted.length;
+        let digitCount = 0;
+        for (let i = 0; i < formatted.length; i++) {
+          if (/\d/.test(formatted[i])) digitCount++;
+          if (digitCount >= digitsBeforeCursor) {
+            newCursor = i + 1;
+            break;
+          }
+        }
+        if (digitsBeforeCursor === 0) newCursor = 2;
+        this.setSelectionRange(newCursor, newCursor);
+      });
+
+      requestPhone.addEventListener('focus', function () {
+        if (!this.value) this.value = '+7';
+      });
+
+      document.getElementById('requestForm').addEventListener('submit', function (event) {
+        const digits = requestPhone.value.replace(/\D/g, '');
+        if (digits.length !== 11 || !digits.startsWith('7')) {
+          event.preventDefault();
+          alert('Введите полный российский номер телефона.');
+          requestPhone.focus();
+        }
+      });
+    }
   </script>
 </body>
 </html>
