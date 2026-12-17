@@ -859,63 +859,93 @@ a {
   }
 }
 
-/* ===== Наши партнёры (логотипы) ===== */
+/* ===== Наши партнёры — бегущая строка ===== */
 .partners-section {
   background: #f7fafc;
+  padding-bottom: 2.5rem;
+  overflow: hidden;
 }
 
-.partners-logos {
+.partners-section-inner {
+  margin-bottom: 0.5rem;
+}
+
+.partners-marquee {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  padding: 0.5rem 0 1rem;
+}
+
+.partners-track {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 1rem 1.5rem;
-  max-width: 980px;
-  margin: 0 auto;
+  gap: 1.25rem;
+  width: max-content;
+  animation: partners-scroll 28s linear infinite;
+}
+
+.partners-marquee:hover .partners-track {
+  animation-play-state: paused;
+}
+
+@keyframes partners-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .partner-logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 180px;
-  height: 96px;
-  padding: 0.85rem 1rem;
+  flex: 0 0 auto;
+  width: 170px;
+  height: 88px;
+  padding: 0.75rem 1rem;
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   text-decoration: none;
   box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition: box-shadow 0.2s, border-color 0.2s;
 }
 
 .partner-logo:hover {
-  transform: translateY(-2px);
   border-color: #cbd5e0;
-  box-shadow: 0 6px 16px rgba(26, 54, 93, 0.1);
+  box-shadow: 0 6px 16px rgba(26, 54, 93, 0.12);
 }
 
 .partner-logo img {
   max-width: 100%;
-  max-height: 64px;
+  max-height: 56px;
   width: auto;
   height: auto;
   object-fit: contain;
 }
 
-/* для белых логотипов */
 .partner-logo-dark {
   background: #1a365d;
   border-color: #1a365d;
 }
 
-.partner-logo-dark:hover {
-  border-color: #2c5282;
+@media (prefers-reduced-motion: reduce) {
+  .partners-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+  }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
   .partner-logo {
-    width: calc(50% - 0.5rem);
-    height: 88px;
+    width: 140px;
+    height: 76px;
+  }
+  .partners-track {
+    animation-duration: 22s;
   }
 }
