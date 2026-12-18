@@ -873,8 +873,8 @@ a {
 .partners-marquee {
   width: 100%;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   padding: 0.5rem 0 1rem;
 }
 
@@ -883,7 +883,7 @@ a {
   align-items: center;
   gap: 1.25rem;
   width: max-content;
-  animation: partners-scroll 28s linear infinite;
+  animation: partners-scroll 40s linear infinite;
 }
 
 .partners-marquee:hover .partners-track {
@@ -929,6 +929,10 @@ a {
   border-color: #1a365d;
 }
 
+.partner-logo-dark:hover {
+  border-color: #2c5282;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .partners-track {
     animation: none;
@@ -946,6 +950,6 @@ a {
     height: 76px;
   }
   .partners-track {
-    animation-duration: 22s;
+    animation-duration: 32s;
   }
 }
