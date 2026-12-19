@@ -953,3 +953,19 @@ a {
     animation-duration: 32s;
   }
 }
+
+
+/* Часы работы в шапке */
+.header-hours {
+  display: block;
+  font-size: 0.78rem;
+  color: #718096;
+  margin-top: 0.15rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .header-hours {
+    display: none;
+  }
+}
