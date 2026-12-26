@@ -2,10 +2,10 @@
 /* Стили сайта ИП Воронин */
 
 :root {
-  --primary: #1a365d;
-  --primary-dark: #0f2744;
-  --accent: #e53e3e;
-  --accent-hover: #c53030;
+  --primary: #303b40;
+  --primary-dark: #202a2e;
+  --accent: #b77932;
+  --accent-hover: #95602b;
   --text: #2d3748;
   --text-light: #4a5568;
   --bg: #f7fafc;
@@ -593,7 +593,7 @@ a {
 /* СТИЛЬ БЛОКА ЗАЯВКИ */
 .request-section {
   padding: 90px 20px;
-  background: linear-gradient(135deg, #0f2744 0%, #1a365d 100%);
+  background: linear-gradient(135deg, #202a2e 0%, #303b40 100%);
 }
 
 .request-section .section-inner {
@@ -640,7 +640,7 @@ a {
 }
 
 .request-field label {
-  color: #1a365d;
+  color: #303b40;
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -674,9 +674,9 @@ a {
 .request-field input:focus,
 .request-field select:focus,
 .request-field textarea:focus {
-  border-color: #e53e3e;
+  border-color: #b77932;
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.12);
+  box-shadow: 0 0 0 3px rgba(183, 121, 50, 0.12);
 }
 
 .request-field input::placeholder,
@@ -692,7 +692,7 @@ a {
   margin: 30px auto 0;
   border: none;
   border-radius: 8px;
-  background: #e53e3e;
+  background: #b77932;
   color: #ffffff;
   font-size: 1rem;
   font-weight: 700;
@@ -701,9 +701,9 @@ a {
 }
 
 .request-submit:hover {
-  background: #c92f2f;
+  background: #95602b;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(229, 62, 62, 0.25);
+  box-shadow: 0 8px 20px rgba(183, 121, 50, 0.25);
 }
 
 /* Адаптация для планшетов и телефонов */
@@ -775,7 +775,7 @@ a {
   height: 40px;
   margin: 0 auto 0.75rem;
   border-radius: 50%;
-  background: #1a365d;
+  background: #303b40;
   color: #fff;
   font-weight: 700;
   font-size: 1.15rem;
@@ -785,7 +785,7 @@ a {
 }
 
 .how-step h3 {
-  color: #1a365d;
+  color: #303b40;
   font-size: 1.1rem;
   margin-bottom: 0.5rem;
 }
@@ -840,12 +840,12 @@ a {
 
   .mobile-cta-call {
     background: #edf2f7;
-    color: #1a365d;
+    color: #303b40;
     margin-right: 0.5rem;
   }
 
   .mobile-cta-request {
-    background: #e53e3e;
+    background: #b77932;
     color: #fff;
   }
 
@@ -925,12 +925,12 @@ a {
 }
 
 .partner-logo-dark {
-  background: #1a365d;
-  border-color: #1a365d;
+  background: #303b40;
+  border-color: #303b40;
 }
 
 .partner-logo-dark:hover {
-  border-color: #2c5282;
+  border-color: #59666b;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -967,5 +967,86 @@ a {
 @media (max-width: 900px) {
   .header-hours {
     display: none;
+  }
+}
+
+
+/* Контейнеры и навигация юридических страниц */
+.container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+
+body > header:not(.header) {
+  position: relative;
+  z-index: 10;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+body > header:not(.header) .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1rem;
+}
+
+body > header:not(.header) nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+body > header:not(.header) nav a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+body > header:not(.header) nav a:hover {
+  color: var(--accent);
+}
+
+body > footer:not(.footer) {
+  padding: 1.5rem 0;
+  background: var(--primary-dark);
+  color: var(--white);
+}
+
+body > footer:not(.footer) .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+body > footer:not(.footer) a {
+  color: #f0c58f;
+  text-decoration: underline;
+}
+
+.document-page {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  body > header:not(.header) .container {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  body > header:not(.header) nav {
+    gap: 0.75rem 1rem;
+  }
+
+  .document-page {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+
+  body > footer:not(.footer) .container {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
