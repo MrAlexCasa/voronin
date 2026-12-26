@@ -33,7 +33,7 @@
       <a href="index.html" class="logo">
         <span>ИП Воронин</span>
       </a>
-      <nav class="nav" id="nav">
+      <nav class="nav" id="nav" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
         <a href="services.html">Услуги</a>
         <a href="fleet.html" class="active">Автопарк</a>
@@ -45,7 +45,7 @@
         <span class="header-hours">пн–пт 8:00–18:00</span>
       </div>
       <a href="#request" class="header-request btn">Оставить заявку</a>
-      <button type="button" class="burger" id="burger" aria-label="Меню">☰</button>
+      <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -91,6 +91,7 @@
           </div>
         </div>
       </div>
+    </div>
   </section>
 
   <!-- Форма заявки -->
@@ -110,9 +111,7 @@
         <input type="hidden" name="_subject" value="Новая заявка с сайта ИП Воронин (Автопарк)">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://mralexcasa.github.io/voronin/thanks.html">
-        <input type="hidden" name="_captcha" value="false">
-
-        <input
+<input
           type="text"
           name="_honey"
           style="display:none"
@@ -240,12 +239,16 @@
     const nav = document.getElementById('nav');
 
     burger.addEventListener('click', function () {
-      nav.classList.toggle('open');
+      const isOpen = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(isOpen));
+      burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
     });
 
     nav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         nav.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Открыть меню');
       });
     });
 
