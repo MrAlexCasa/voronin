@@ -1050,3 +1050,21 @@ body > footer:not(.footer) a {
     flex-direction: column;
   }
 }
+
+
+/* Ссылки из карточек услуг на подробные описания */
+.service-card-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.9rem;
+  color: #95602b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-card-link:hover,
+.service-card-link:focus-visible {
+  color: #303b40;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
