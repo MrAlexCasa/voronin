@@ -379,7 +379,7 @@ a {
   padding: 1rem 1.25rem;
 }
 
-.fleet-item h4 {
+.fleet-item h2 {
   color: var(--primary);
   margin-bottom: 0.25rem;
 }
