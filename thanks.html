@@ -36,16 +36,16 @@
       height: 72px;
       margin: 0 auto 1.25rem;
       border-radius: 50%;
-      background: #c6f6d5;
+      background: #edf2f7;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 2.25rem;
-      color: #276749;
+      color: #95602b;
     }
     .thanks-card h1 {
       font-size: 1.75rem;
-      color: #1a365d;
+      color: #303b40;
       margin-bottom: 0.75rem;
     }
     .thanks-card p {
@@ -62,11 +62,11 @@
     .thanks-phones a {
       display: block;
       font-weight: 600;
-      color: #1a365d;
+      color: #303b40;
       margin: 0.25rem 0;
     }
     .thanks-phones a:hover {
-      color: #e53e3e;
+      color: #95602b;
     }
     .thanks-actions {
       display: flex;
@@ -83,7 +83,7 @@
       <a href="index.html" class="logo">
         <span>ИП Воронин</span>
       </a>
-      <nav class="nav" id="nav">
+      <nav class="nav" id="nav" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
         <a href="services.html">Услуги</a>
         <a href="fleet.html">Автопарк</a>
@@ -94,7 +94,7 @@
         <a href="tel:+79045714009">+7 904 571-40-09</a>
       </div>
       <a href="index.html#request" class="header-request btn">Оставить заявку</a>
-      <button type="button" class="burger" id="burger" aria-label="Меню">☰</button>
+      <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -113,7 +113,7 @@
 
       <div class="thanks-actions">
         <a href="index.html" class="btn">На главную</a>
-        <a href="services.html" class="btn" style="background:#1a365d;">Наши услуги</a>
+        <a href="services.html" class="btn" style="background:#303b40;">Наши услуги</a>
       </div>
     </div>
   </main>
@@ -139,11 +139,15 @@
     const nav = document.getElementById('nav');
     if (burger && nav) {
       burger.addEventListener('click', function () {
-        nav.classList.toggle('open');
+        const isOpen = nav.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(isOpen));
+        burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
       });
       nav.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () {
           nav.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+          burger.setAttribute('aria-label', 'Открыть меню');
         });
       });
     }
